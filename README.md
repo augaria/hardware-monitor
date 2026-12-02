@@ -78,11 +78,13 @@ The dashboard is now at `http://<server-ip>:<PORT>` (default port `5000`).
 
 **Prerequisite:** Miniconda or Anaconda installed on the target machine.
 
+Review the [Anaconda Terms of Service](https://www.anaconda.com/legal) before running the installer. `CONDA_PLUGINS_AUTO_ACCEPT_TOS=yes` tells Conda to automatically accept the applicable channel terms when the installer creates the agent environment.
+
 ```bash
 # Download the installer first, then run it — the installer is interactive,
 # so piping curl directly to bash will not work (stdin would be the pipe).
 curl -fLO https://raw.githubusercontent.com/augaria/hardware-monitor/main/scripts/install.sh
-sudo bash install.sh
+sudo env CONDA_PLUGINS_AUTO_ACCEPT_TOS=yes bash install.sh
 ```
 
 The installer prompts for the central server URL, machine name, and report interval, creates a conda env, installs the agent, and starts a systemd service.
@@ -222,7 +224,7 @@ A complete commented template is at [agent/thresholds.sample.conf](agent/thresho
 
 | Task | Command |
 |---|---|
-| First-time install with overrides | `sudo bash install.sh --thresholds-file /etc/hardware-monitor/thresholds.conf` |
+| First-time install with overrides | `sudo env CONDA_PLUGINS_AUTO_ACCEPT_TOS=yes bash install.sh --thresholds-file /etc/hardware-monitor/thresholds.conf` |
 | Tweak a value (file already wired up) | edit the `.conf`, then `sudo systemctl restart hardware-monitor-agent` |
 | Enable on a machine that doesn't yet have one | `sudo bash install.sh --update --thresholds-file /etc/hardware-monitor/thresholds.conf` |
 | Disable (revert to server defaults) | `sudo bash install.sh --update --thresholds-file ""` |

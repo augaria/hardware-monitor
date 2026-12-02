@@ -78,11 +78,13 @@ docker compose up -d
 
 **前置条件：** 目标机器需先安装 Miniconda 或 Anaconda。
 
+运行安装脚本前，请先阅读 [Anaconda 服务条款](https://www.anaconda.com/legal)。`CONDA_PLUGINS_AUTO_ACCEPT_TOS=yes` 会让 Conda 在安装脚本创建 Agent 环境时自动接受适用的软件源条款。
+
 ```bash
 # 先把脚本下载下来再执行 —— 安装脚本是交互式的，
 # 直接用 `curl ... | sudo bash` 会把脚本本身当成 stdin，read 读不到你的输入。
 curl -fLO https://raw.githubusercontent.com/augaria/hardware-monitor/main/scripts/install.sh
-sudo bash install.sh
+sudo env CONDA_PLUGINS_AUTO_ACCEPT_TOS=yes bash install.sh
 ```
 
 安装脚本会询问中心服务器地址、机器名和上报间隔，然后创建 conda 环境、安装 Agent 包，并启动 systemd 服务。
@@ -222,7 +224,7 @@ ALERT_DISK_TEMP=55         # NAS 机械盘 —— 阈值更严
 
 | 场景 | 命令 |
 |---|---|
-| 首次安装并启用覆盖 | `sudo bash install.sh --thresholds-file /etc/hardware-monitor/thresholds.conf` |
+| 首次安装并启用覆盖 | `sudo env CONDA_PLUGINS_AUTO_ACCEPT_TOS=yes bash install.sh --thresholds-file /etc/hardware-monitor/thresholds.conf` |
 | 调整某个数值（已经接入） | 编辑 `.conf`，然后 `sudo systemctl restart hardware-monitor-agent` |
 | 给一台已经在跑的 Agent 加上覆盖 | `sudo bash install.sh --update --thresholds-file /etc/hardware-monitor/thresholds.conf` |
 | 关闭覆盖（恢复服务端默认值） | `sudo bash install.sh --update --thresholds-file ""` |
